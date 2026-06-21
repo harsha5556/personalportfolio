@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bojja Harsha Vardhan — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  /* ─── TOKENS ─────────────────────────────────────────── */
+  :root {
+    --bg:        #0A0A0A;
+    --surface:   #111111;
+    --card:      #171717;
+    --primary:   #FAFAFA;
+    --secondary: #A1A1AA;
+    --border:    #262626;
+    --shadow:    0 10px 30px rgba(0,0,0,0.3);
+  }
+  [data-theme="light"] {
+    --bg:        #FFFFFF;
+    --surface:   #FAFAFA;
+    --card:      #F5F5F5;
+    --primary:   #111111;
+    --secondary: #525252;
+    --border:    #E5E5E5;
+    --shadow:    0 10px 30px rgba(0,0,0,0.08);
+  }
+
+  /* ─── RESET ──────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--bg);
+    color: var(--primary);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  ul { list-style: none; }
+
+  /* ─── TYPOGRAPHY ─────────────────────────────────────── */
+  .syne { font-family: 'Syne', sans-serif; }
+
+  /* ─── LAYOUT ─────────────────────────────────────────── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+  .section { padding: 120px 0; }
+
+  /* ─── NAV ────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid transparent;
+    transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.85);
+    border-color: var(--border);
+    backdrop-filter: blur(12px);
+  }
+  [data-theme="light"] nav.scrolled { background: rgba(255,255,255,0.85); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 2.5rem;
+  }
+  .nav-links a {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--primary); }
+  .theme-toggle {
+    background: none; border: 1px solid var(--border);
+    color: var(--secondary); cursor: pointer;
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .theme-toggle:hover { color: var(--primary); border-color: var(--primary); }
+  .nav-right { display: flex; align-items: center; gap: 2rem; }
+
+  /* ─── HERO ───────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 0 80px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin-bottom: 2rem;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(4.5rem, 13vw, 13rem);
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .hero-name span { display: block; }
+  .hero-bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-top: 4rem; flex-wrap: wrap; gap: 2rem;
+  }
+  .hero-sub {
+    font-size: 1.125rem;
+    color: var(--secondary);
+    max-width: 480px;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.75rem;
+    background: var(--primary);
+    color: var(--bg);
+    border: 1px solid var(--primary);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: transparent; color: var(--primary); }
+  .btn-outline {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.75rem;
+    background: transparent;
+    color: var(--secondary);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { color: var(--primary); border-color: var(--primary); }
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--secondary); font-size: 0.7rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-indicator::after {
+    content: '';
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--secondary), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ─── SECTION HEADERS ────────────────────────────────── */
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--primary);
+  }
+
+  /* ─── DIVIDER ────────────────────────────────────────── */
+  .divider { height: 1px; background: var(--border); margin: 0; }
+
+  /* ─── ABOUT ──────────────────────────────────────────── */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 5rem;
+  }
+  .about-heading-wrap { position: sticky; top: 120px; }
+  .about-body p {
+    font-size: 1.125rem;
+    color: var(--secondary);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  .about-body p strong {
+    color: var(--primary);
+    font-weight: 500;
+  }
+  .about-facts {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .fact-item {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .fact-item:hover { border-color: var(--primary); }
+  .fact-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--secondary); margin-bottom: 0.5rem; }
+  .fact-value { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--primary); }
+
+  /* ─── CURRENTLY BUILDING ─────────────────────────────── */
+  #building {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .building-grid {
+    display: flex; gap: 0;
+    margin-top: 4rem;
+    border: 1px solid var(--border);
+  }
+  .building-item {
+    flex: 1;
+    padding: 2rem 1.75rem;
+    border-right: 1px solid var(--border);
+    transition: background 0.25s;
+  }
+  .building-item:last-child { border-right: none; }
+  .building-item:hover { background: var(--surface); }
+  .building-icon { font-size: 1.25rem; margin-bottom: 1rem; }
+  .building-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    color: var(--primary); margin-bottom: 0.5rem;
+  }
+  .building-desc { font-size: 0.8125rem; color: var(--secondary); line-height: 1.6; }
+  .building-status {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--primary);
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+  }
+
+  /* ─── WORK ───────────────────────────────────────────── */
+  .work-item {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .work-item:first-of-type { border-top: 1px solid var(--border); }
+  .work-meta { position: sticky; top: 120px; }
+  .work-number {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 4rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .work-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: var(--primary);
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+  .work-subtitle {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    letter-spacing: 0.04em;
+    margin-bottom: 1.5rem;
+  }
+  .work-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    margin-bottom: 2rem;
+  }
+  .work-detail-block { margin-bottom: 2.5rem; }
+  .work-detail-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin-bottom: 0.75rem;
+  }
+  .work-detail-text {
+    font-size: 1rem;
+    color: var(--secondary);
+    line-height: 1.75;
+  }
+  .work-detail-text strong { color: var(--primary); font-weight: 500; }
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .tech-pill {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border);
+    color: var(--secondary);
+    font-weight: 400;
+  }
+  .feature-list li {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .feature-list li::before {
+    content: '→';
+    color: var(--primary);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  /* ─── EXPERIENCE ─────────────────────────────────────── */
+  .experience-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 4rem;
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .experience-item:first-of-type { border-top: 1px solid var(--border); }
+  .exp-meta { padding-top: 0.3rem; }
+  .exp-period {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--secondary);
+    margin-bottom: 0.5rem;
+  }
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.875rem; font-weight: 600;
+    color: var(--secondary);
+  }
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+  .exp-body { font-size: 1rem; color: var(--secondary); line-height: 1.75; }
+  .exp-highlights {
+    margin-top: 1.5rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .exp-highlights li {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-highlights li::before {
+    content: '—'; position: absolute; left: 0;
+    color: var(--secondary); font-size: 0.7rem; top: 0.15rem;
+  }
+
+  /* ─── JOURNEY TIMELINE ───────────────────────────────── */
+  .timeline { margin-top: 5rem; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item {
+    display: grid; grid-template-columns: 160px 1fr;
+    padding: 0 0 3.5rem 2.5rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -4px; top: 6px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--secondary); border: 1px solid var(--bg);
+  }
+  .timeline-year {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.875rem;
+    color: var(--secondary);
+    padding-top: 0.1rem;
+  }
+  .timeline-content-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 1.1rem;
+    color: var(--primary); margin-bottom: 0.5rem;
+  }
+  .timeline-content-desc {
+    font-size: 0.9rem; color: var(--secondary); line-height: 1.6;
+  }
+  .timeline-item.active::before { background: var(--primary); }
+
+  /* ─── TECH SECTION ───────────────────────────────────── */
+  .tech-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 5rem;
+    border: 1px solid var(--border);
+  }
+  .tech-group {
+    padding: 2.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .tech-group:nth-child(3n) { border-right: none; }
+  .tech-group:nth-child(4), .tech-group:nth-child(5), .tech-group:nth-child(6) { border-bottom: none; }
+  .tech-group-label {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--secondary); margin-bottom: 1.5rem;
+  }
+  .tech-items { display: flex; flex-direction: column; gap: 0.75rem; }
+  .tech-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 500; color: var(--primary);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left 0.2s;
+  }
+  .tech-name:last-child { border-bottom: none; }
+  .tech-name:hover { padding-left: 0.75rem; }
+
+  /* ─── ACHIEVEMENTS ───────────────────────────────────── */
+  .achievements-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem; margin-top: 5rem;
+  }
+  .achievement-item {
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .achievement-item:hover { border-color: var(--primary); }
+  .achievement-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.2rem; }
+  .achievement-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 1.05rem;
+    color: var(--primary); margin-bottom: 0.5rem;
+  }
+  .achievement-desc { font-size: 0.875rem; color: var(--secondary); line-height: 1.6; }
+
+  /* ─── VOLUNTEER ──────────────────────────────────────── */
+  .volunteer-block {
+    margin-top: 5rem;
+    padding: 3.5rem;
+    border: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 2fr; gap: 4rem;
+    align-items: center;
+  }
+  .volunteer-org {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1.75rem;
+    color: var(--primary); line-height: 1.15;
+  }
+  .volunteer-desc { font-size: 1rem; color: var(--secondary); line-height: 1.75; }
+
+  /* ─── CONTACT ────────────────────────────────────────── */
+  #contact .contact-inner {
+    margin-top: 5rem;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 8rem;
+  }
+  .contact-tagline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--primary);
+    margin-bottom: 2.5rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--secondary);
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--primary); }
+  .contact-link-arrow { transition: transform 0.2s; }
+  .contact-link:hover .contact-link-arrow { transform: translateX(4px); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-field {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .form-label {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--secondary);
+  }
+  .form-input, .form-textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 300;
+    padding: 0.9rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    width: 100%;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--primary); }
+  .form-textarea { height: 130px; }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  footer {
+    padding: 4rem 0;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .footer-quote span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--secondary);
+    margin-top: 0.25rem;
+  }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--secondary);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── ANIMATIONS ─────────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .section { padding: 80px 0; }
+    #about .about-grid,
+    .work-item,
+    .experience-item,
+    #contact .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-heading-wrap, .work-meta { position: static; }
+    .tech-groups { grid-template-columns: 1fr 1fr; }
+    .tech-group:nth-child(3n) { border-right: 1px solid var(--border); }
+    .tech-group:nth-child(2n) { border-right: none; }
+    .building-grid { flex-wrap: wrap; }
+    .building-item { flex: 0 0 calc(50% - 0px); border-bottom: 1px solid var(--border); }
+    .volunteer-block { grid-template-columns: 1fr; gap: 2rem; }
+    .achievements-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .container { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero-name { font-size: clamp(3.5rem, 18vw, 7rem); }
+    .hero-bottom { flex-direction: column; align-items: flex-start; }
+    .tech-groups, .building-grid { grid-template-columns: 1fr; flex-direction: column; }
+    .timeline-item { grid-template-columns: 80px 1fr; gap: 1rem; padding-left: 1.5rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .about-facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-logo syne" href="#">BHV</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#journey">Journey</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container" style="position:relative;">
+    <p class="hero-label reveal">Visakhapatnam, India &nbsp;—&nbsp; B.Sc Computer Science</p>
+    <h1 class="hero-name reveal reveal-delay-1">
+      <span>Bojja</span>
+      <span>Harsha</span>
+      <span>Vardhan</span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-sub reveal reveal-delay-2">
+        Building software, exploring cloud technologies,<br>and turning ideas into products.
+      </p>
+      <div class="hero-ctas reveal reveal-delay-3">
+        <a href="#work" class="btn-primary">View Work</a>
+        <a href="#contact" class="btn-outline">Contact Me</a>
+        <a href="#" class="btn-outline">Resume ↗</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">Scroll</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-heading-wrap">
+        <p class="section-eyebrow reveal">About</p>
+        <h2 class="section-title reveal reveal-delay-1">My<br>Journey</h2>
+        <div class="about-facts" style="margin-top:3rem;">
+          <div class="fact-item reveal reveal-delay-2">
+            <div class="fact-label">Status</div>
+            <div class="fact-value">Actively Building</div>
+          </div>
+          <div class="fact-item reveal reveal-delay-3">
+            <div class="fact-label">Degree</div>
+            <div class="fact-value">B.Sc CS + Cloud Minor</div>
+          </div>
+          <div class="fact-item reveal reveal-delay-2">
+            <div class="fact-label">Location</div>
+            <div class="fact-value">Visakhapatnam, India</div>
+          </div>
+          <div class="fact-item reveal reveal-delay-3">
+            <div class="fact-label">Focus</div>
+            <div class="fact-value">Full-Stack & Cloud</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-body">
+        <p class="reveal">It started with curiosity — a question of <strong>how does a website actually work?</strong> That one question sent me down a path I haven't stepped off since.</p>
+        <p class="reveal reveal-delay-1">I began by breaking things apart. HTML first, then CSS, then the moment JavaScript made a page feel <strong>alive</strong>. Each layer unlocked another question, and every question pulled me deeper into software.</p>
+        <p class="reveal reveal-delay-2">During my MERN stack internship at Adhoc Networking Solutions, I stopped learning in theory and <strong>started building in practice</strong> — integrating APIs, managing state, shipping features with a real team. That shift changed how I think about software entirely.</p>
+        <p class="reveal reveal-delay-3">Winning the college hackathon with Trendora confirmed something: <strong>the best way to learn is to build under pressure</strong>. The constraint of a deadline turns vague ideas into working products faster than any course ever could.</p>
+        <p class="reveal reveal-delay-4">Today I'm exploring cloud computing, sharpening my Python skills, and building AI-powered tools. I'm not chasing certificates — I'm chasing <strong>depth through creation</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY BUILDING -->
+<section class="section" id="building" style="padding: 80px 0;">
+  <div class="container">
+    <p class="section-eyebrow reveal">Live &amp; In Progress</p>
+    <h2 class="section-title reveal reveal-delay-1">Currently<br>Building</h2>
+    <div class="building-grid reveal reveal-delay-2">
+      <div class="building-item">
+        <div class="building-icon">⚡</div>
+        <div class="building-title">AI Resume Analyzer</div>
+        <div class="building-desc">Analyzing resumes against job descriptions using NLP techniques to surface actionable insights.</div>
+        <div class="building-status">In Progress</div>
+      </div>
+      <div class="building-item">
+        <div class="building-icon">🐍</div>
+        <div class="building-title">Advanced Python</div>
+        <div class="building-desc">Deep-diving into Python's standard library, data structures, and automation tooling.</div>
+        <div class="building-status">Ongoing</div>
+      </div>
+      <div class="building-item">
+        <div class="building-icon">☁</div>
+        <div class="building-title">Cloud Computing</div>
+        <div class="building-desc">Building understanding of cloud architecture, services, and deployment patterns.</div>
+        <div class="building-status">Studying</div>
+      </div>
+      <div class="building-item">
+        <div class="building-icon">🛠</div>
+        <div class="building-title">Software Engineering</div>
+        <div class="building-desc">Strengthening fundamentals: algorithms, system design, and clean code principles.</div>
+        <div class="building-status">Daily</div>
+      </div>
+      <div class="building-item">
+        <div class="building-icon">✦</div>
+        <div class="building-title">Better UX</div>
+        <div class="building-desc">Studying how great products feel — typography, motion, interaction design, and detail.</div>
+        <div class="building-status">Obsessed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="container">
+    <p class="section-eyebrow reveal">Selected Work</p>
+    <h2 class="section-title reveal reveal-delay-1">Projects</h2>
+
+    <!-- Project 1 -->
+    <div class="work-item">
+      <div class="work-meta">
+        <div class="work-number reveal">01</div>
+        <div class="work-title reveal reveal-delay-1">Trendora</div>
+        <p class="work-subtitle reveal reveal-delay-2">Luxury Fashion E-Commerce Platform</p>
+        <div class="work-badge reveal reveal-delay-3">🏆 Hackathon Winner</div>
+        <div class="tech-pills reveal reveal-delay-4">
+          <span class="tech-pill">HTML</span>
+          <span class="tech-pill">CSS</span>
+          <span class="tech-pill">JavaScript</span>
+          <span class="tech-pill">jsPDF</span>
+          <span class="tech-pill">LocalStorage</span>
+        </div>
+      </div>
+      <div class="work-details">
+        <div class="work-detail-block reveal">
+          <div class="work-detail-label">Problem</div>
+          <div class="work-detail-text">Luxury fashion shopping experiences online often feel <strong>clunky and transactional</strong> — missing the tactile elegance of boutique retail. The challenge was to recreate that experience in a browser, in under 24 hours.</div>
+        </div>
+        <div class="work-detail-block reveal reveal-delay-1">
+          <div class="work-detail-label">Solution</div>
+          <div class="work-detail-text">Built a complete e-commerce platform end-to-end during the hackathon, focusing on <strong>a seamless shopping journey</strong> — from browsing to PDF invoice in hand. Every interaction was designed to feel considered, not cobbled together.</div>
+        </div>
+        <div class="work-detail-block reveal reveal-delay-2">
+          <div class="work-detail-label">Features</div>
+          <ul class="feature-list">
+            <li>Dynamic cart management with real-time quantity updates</li>
+            <li>Coupon discount system with validation logic</li>
+            <li>Multi-step checkout flow</li>
+            <li>Order tracking interface</li>
+            <li>PDF invoice generation via jsPDF</li>
+          </ul>
+        </div>
+        <div class="work-detail-block reveal reveal-delay-3">
+          <div class="work-detail-label">Outcome</div>
+          <div class="work-detail-text"><strong>Won the college hackathon.</strong> Demonstrated that a fully functional, polished e-commerce experience can be built quickly with vanilla web technologies, without relying on heavy frameworks.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="work-item">
+      <div class="work-meta">
+        <div class="work-number reveal">02</div>
+        <div class="work-title reveal reveal-delay-1">AI Resume Builder</div>
+        <p class="work-subtitle reveal reveal-delay-2">Intelligent Resume Generation Tool</p>
+        <div class="tech-pills reveal reveal-delay-3">
+          <span class="tech-pill">HTML</span>
+          <span class="tech-pill">CSS</span>
+          <span class="tech-pill">JavaScript</span>
+          <span class="tech-pill">Canvas API</span>
+          <span class="tech-pill">LocalStorage</span>
+        </div>
+      </div>
+      <div class="work-details">
+        <div class="work-detail-block reveal">
+          <div class="work-detail-label">Problem</div>
+          <div class="work-detail-text">Most resume builders are either <strong>too rigid or too complex</strong>. Students need something that guides them, generates professional output, and doesn't require a paid subscription just to download a PDF.</div>
+        </div>
+        <div class="work-detail-block reveal reveal-delay-1">
+          <div class="work-detail-label">Solution</div>
+          <div class="work-detail-text">Built an <strong>intelligent resume builder</strong> that generates structured, professional resumes from user input — with selectable templates, live preview rendered on Canvas, and instant PDF export. No backend required.</div>
+        </div>
+        <div class="work-detail-block reveal reveal-delay-2">
+          <div class="work-detail-label">Features</div>
+          <ul class="feature-list">
+            <li>AI-guided content generation for resume sections</li>
+            <li>Multiple customizable templates</li>
+            <li>Live canvas-rendered preview</li>
+            <li>One-click PDF export</li>
+            <li>Interview preparation prompts</li>
+          </ul>
+        </div>
+        <div class="work-detail-block reveal reveal-delay-3">
+          <div class="work-detail-label">Outcome</div>
+          <div class="work-detail-text">Proved that <strong>Canvas API is a powerful but underused tool</strong> for document generation in the browser. The project sharpened skills in layout, typography, and client-side data persistence.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="container">
+    <p class="section-eyebrow reveal">Professional</p>
+    <h2 class="section-title reveal reveal-delay-1">Experience</h2>
+    <div class="experience-item">
+      <div class="exp-meta reveal">
+        <div class="exp-period">2025</div>
+        <div class="exp-company">Adhoc Networking Solutions</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role reveal reveal-delay-1">MERN Stack Intern</div>
+        <div class="exp-body reveal reveal-delay-2">
+          Worked within a real development team to build and ship responsive web applications — moving from mockup to deployed feature. The internship bridged the gap between self-taught development and professional engineering practice.
+        </div>
+        <ul class="exp-highlights reveal reveal-delay-3">
+          <li>Developed responsive web applications from design specifications</li>
+          <li>Integrated frontend interfaces with RESTful backend APIs</li>
+          <li>Built full CRUD applications with MongoDB, Express, React, and Node.js</li>
+          <li>Collaborated in a team environment with code reviews and version control</li>
+          <li>Learned professional patterns for state management and component architecture</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section" id="achievements" style="padding-top: 0;">
+  <div class="container">
+    <p class="section-eyebrow reveal">Recognition</p>
+    <h2 class="section-title reveal reveal-delay-1">Achievements</h2>
+    <div class="achievements-grid">
+      <div class="achievement-item reveal reveal-delay-1">
+        <div class="achievement-icon">🏆</div>
+        <div>
+          <div class="achievement-title">Hackathon Winner</div>
+          <div class="achievement-desc">Won the college hackathon by building Trendora — a luxury fashion e-commerce platform — in under 24 hours with a complete, polished feature set.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal reveal-delay-2">
+        <div class="achievement-icon">💼</div>
+        <div>
+          <div class="achievement-title">MERN Stack Internship</div>
+          <div class="achievement-desc">Completed a professional internship at Adhoc Networking Solutions, contributing to real-world web applications across the full MERN stack.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal reveal-delay-3">
+        <div class="achievement-icon">🛠</div>
+        <div>
+          <div class="achievement-title">Multiple Shipped Projects</div>
+          <div class="achievement-desc">Built and delivered multiple end-to-end projects independently, from concept through to fully functional software — not just tutorials, not just demos.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal reveal-delay-4">
+        <div class="achievement-icon">📚</div>
+        <div>
+          <div class="achievement-title">Self-Driven Learner</div>
+          <div class="achievement-desc">Continuously expanding depth in Python, cloud computing, and software engineering — driven by curiosity and a bias toward building over passive study.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="section" id="tech" style="padding-top: 0;">
+  <div class="container">
+    <p class="section-eyebrow reveal">Tools & Languages</p>
+    <h2 class="section-title reveal reveal-delay-1">Technologies</h2>
+    <div class="tech-groups reveal reveal-delay-2">
+      <div class="tech-group">
+        <div class="tech-group-label">Frontend</div>
+        <div class="tech-items">
+          <div class="tech-name">HTML</div>
+          <div class="tech-name">CSS</div>
+          <div class="tech-name">JavaScript</div>
+          <div class="tech-name">React</div>
+        </div>
+      </div>
+      <div class="tech-group">
+        <div class="tech-group-label">Backend</div>
+        <div class="tech-items">
+          <div class="tech-name">Node.js</div>
+          <div class="tech-name">Express.js</div>
+          <div class="tech-name">Python</div>
+        </div>
+      </div>
+      <div class="tech-group">
+        <div class="tech-group-label">Database</div>
+        <div class="tech-items">
+          <div class="tech-name">MongoDB</div>
+        </div>
+      </div>
+      <div class="tech-group">
+        <div class="tech-group-label">Tools</div>
+        <div class="tech-items">
+          <div class="tech-name">Git</div>
+          <div class="tech-name">GitHub</div>
+          <div class="tech-name">VS Code</div>
+        </div>
+      </div>
+      <div class="tech-group">
+        <div class="tech-group-label">Cloud & Learning</div>
+        <div class="tech-items">
+          <div class="tech-name">Cloud Fundamentals</div>
+          <div class="tech-name">Canvas API</div>
+          <div class="tech-name">jsPDF</div>
+        </div>
+      </div>
+      <div class="tech-group">
+        <div class="tech-group-label">Interests</div>
+        <div class="tech-items">
+          <div class="tech-name">Software Engineering</div>
+          <div class="tech-name">Product Development</div>
+          <div class="tech-name">UX Design</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY TIMELINE -->
+<section class="section" id="journey" style="padding-top: 0;">
+  <div class="container">
+    <p class="section-eyebrow reveal">Timeline</p>
+    <h2 class="section-title reveal reveal-delay-1">Building Journey</h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-content">
+          <div class="timeline-content-title">Started B.Sc Computer Science</div>
+          <div class="timeline-content-desc">Began the formal journey into computer science, with a minor in cloud computing. Curiosity turned into commitment.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-content">
+          <div class="timeline-content-title">MERN Stack Internship</div>
+          <div class="timeline-content-desc">Completed a professional internship at Adhoc Networking Solutions. First real experience shipping code in a team environment.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-content">
+          <div class="timeline-content-title">Won College Hackathon</div>
+          <div class="timeline-content-desc">Built Trendora — a luxury fashion e-commerce platform — in 24 hours. Took first place. Confirmed that building under pressure accelerates growth.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-content">
+          <div class="timeline-content-title">AI Resume Builder</div>
+          <div class="timeline-content-desc">Built an intelligent resume builder with Canvas API, live templates, and PDF export — entirely client-side, no backend.</div>
+        </div>
+      </div>
+      <div class="timeline-item active reveal reveal-delay-4">
+        <div class="timeline-year">Present</div>
+        <div class="timeline-content">
+          <div class="timeline-content-title">Building Every Day</div>
+          <div class="timeline-content-desc">Exploring AI tooling, deepening Python knowledge, studying cloud architecture. One project at a time.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-year">Future →</div>
+        <div class="timeline-content">
+          <div class="timeline-content-title">Software Engineer</div>
+          <div class="timeline-content-desc">The destination is clear. The path is being built in real time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section class="section" id="volunteer" style="padding-top: 0;">
+  <div class="container">
+    <p class="section-eyebrow reveal">Community</p>
+    <h2 class="section-title reveal reveal-delay-1">Giving Back</h2>
+    <div class="volunteer-block reveal reveal-delay-2">
+      <div class="volunteer-org">Vizag<br>Volunteers</div>
+      <div class="volunteer-desc">
+        Participated in social welfare initiatives and community service activities across Visakhapatnam. Worked alongside teams to support people in need — a reminder that the most meaningful things we build aren't always software.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <p class="section-eyebrow reveal">Get In Touch</p>
+    <div class="contact-inner">
+      <div>
+        <h2 class="contact-tagline reveal">Let's build<br>something<br>together.</h2>
+        <div class="contact-links">
+          <a href="mailto:harsha@example.com" class="contact-link reveal reveal-delay-1">
+            <span>Email</span>
+            <span class="contact-link-arrow">→</span>
+          </a>
+          <a href="https://github.com" target="_blank" class="contact-link reveal reveal-delay-2">
+            <span>GitHub</span>
+            <span class="contact-link-arrow">→</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="contact-link reveal reveal-delay-3">
+            <span>LinkedIn</span>
+            <span class="contact-link-arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)" novalidate>
+        <div class="form-field reveal reveal-delay-1">
+          <label class="form-label" for="name">Name</label>
+          <input class="form-input" type="text" id="name" placeholder="Your name">
+        </div>
+        <div class="form-field reveal reveal-delay-2">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-input" type="email" id="email" placeholder="your@email.com">
+        </div>
+        <div class="form-field reveal reveal-delay-3">
+          <label class="form-label" for="message">Message</label>
+          <textarea class="form-textarea" id="message" placeholder="What are you building?"></textarea>
+        </div>
+        <button type="submit" class="btn-primary reveal reveal-delay-4" style="align-self: flex-start;">Send Message</button>
+        <p id="form-status" style="font-size:0.85rem; color: var(--secondary); min-height:1.2em;"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container" style="width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+    <div class="footer-quote">
+      "Building one project at a time."
+      <span>— Harsha</span>
+    </div>
+    <p class="footer-copy">© 2026 Bojja Harsha Vardhan</p>
+  </div>
+</footer>
+
+<script>
+  // ─── THEME TOGGLE ───────────────────────────────────────
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  toggle.addEventListener('click', () => {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    toggle.textContent = isDark ? '☾' : '☀';
+  });
+
+  // ─── NAV SCROLL ─────────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ─── SCROLL REVEAL ──────────────────────────────────────
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── FORM ───────────────────────────────────────────────
+  function handleSubmit(e) {
+    e.preventDefault();
+    const status = document.getElementById('form-status');
+    status.textContent = 'Message sent — I\'ll get back to you soon.';
+    e.target.reset();
+    setTimeout(() => status.textContent = '', 5000);
+  }
+</script>
+</body>
+</html>
